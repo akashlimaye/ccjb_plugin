@@ -1,0 +1,30 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>com.uibuilder.claudecodeui.claude-code-ui</id>
+    <name>Claude Code UI</name>
+    <vendor>UIBuilder</vendor>
+
+    <description><![CDATA[
+        A native Claude Code experience inside IntelliJ IDEA, powered by the Claude models in your
+        <b>GitHub Copilot</b> subscription.
+        <ul>
+            <li>Reuses your existing GitHub Copilot sign-in (or signs in with GitHub) &mdash; no Anthropic API key needed.</li>
+            <li>Pick any Claude model available to your Copilot account.</li>
+            <li>Agentic workflow: Claude reads, searches and edits project files and runs terminal commands,
+                with inline diffs and approval prompts before changes are made.</li>
+            <li>Streaming responses, syntax-highlighted code blocks and editor context attachments.</li>
+        </ul>
+        ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <resource-bundle>messages.ClaudeCodeBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <errorHandler implementation="com.intellij.diagnostic.JetBrainsMarketplaceErrorReportSubmitter"/>
+        <toolWindow id="Claude Code"
+                    anchor="right"
+                    icon="/icons/claudeCode.svg"
+                    factoryClass="com.uibuilder.claudecodeui.ui.ClaudeCodeToolWindowFactory"/>
+    </extensions>
+</idea-plugin>
